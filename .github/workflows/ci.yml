@@ -1,0 +1,26 @@
+name: Reference Architecture Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - name: Lint Reference Modules
+        run: |
+          php -l src/CostConsolidationEngine.php
+          php -l src/DivisionAccessPolicy.php
+          php -l src/TamperEvidentAuditChain.php
+          php -l tests/verify_reference_architecture.php
+      - name: Run Deterministic Invariant Suite
+        run: php tests/verify_reference_architecture.php
