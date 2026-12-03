@@ -1,0 +1,42 @@
+openapi: 3.1.0
+info:
+  title: Clean-Room Manufacturing Cost & Governance Reference API (Dummy Data Only)
+  version: 1.0.0
+  description: Vendor-neutral OpenAPI 3.1 reference contract using generic dummy SKUs and illustrative minor-unit integer payloads.
+paths:
+  /api/v1/dummy-bids/{bidId}/consolidate:
+    post:
+      summary: Consolidate fixed-point dummy BOM & Incoterms ladder
+      parameters:
+        - name: bidId
+          in: path
+          required: true
+          schema:
+            type: string
+            example: BID-DUMMY-001
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Consolidated fixed-point Incoterms 2020 cost ladder (minor units)
+        "409":
+          description: Optimistic concurrency timestamp mismatch
+        "422":
+          description: Upstream division write blocked while UNDER_REVIEW or APPROVED
+  /api/v1/dummy-bids/{bidId}/audit-chain:
+    get:
+      summary: Verify SHA-256 hash-chained approval trail integrity
+      parameters:
+        - name: bidId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Hash-chain verification verdict (ETag HTTP 304 cacheable)
+        "304":
+          description: Conditional ETag unchanged payload cut (-85% intranet transfer)

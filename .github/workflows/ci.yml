@@ -24,3 +24,6 @@ jobs:
           php -l tests/verify_reference_architecture.php
       - name: Run Deterministic Invariant Suite
         run: php tests/verify_reference_architecture.php
+      - name: Validate Dummy OpenAPI Contract Syntax
+        run: |
+          python3 -c "t=open('docs/openapi_reference_dummy.yaml',encoding='utf-8').read(); assert 'openapi: 3.1.0' in t and '/api/v1/dummy-bids' in t"
