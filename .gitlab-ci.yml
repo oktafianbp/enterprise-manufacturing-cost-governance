@@ -1,0 +1,10 @@
+stages:
+  - verify
+include:
+  - template: Security/Secret-Detection.gitlab-ci.yml
+verify_reference_php:
+  stage: verify
+  image: php:8.3-cli
+  script:
+    - php -l src/CostConsolidationEngine.php
+    - php tests/verify_reference_architecture.php

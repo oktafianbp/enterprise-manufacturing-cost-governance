@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Enterprise Manufacturing Cost Estimation & Approval Governance (Clean-Room Reference)"
+message: "If you reference this engineering architecture or verification suite, please cite this metadata."
+authors:
+  - family-names: "Prakosa"
+    given-names: "Oktafian Bayu"
+repository-code: "https://github.com/oktafianbp/enterprise-manufacturing-cost-governance"
+url: "https://oktafianbp.github.io/"
+license: "MIT"
+abstract: "Vendor-neutral clean-room PHP 8.3 reference architecture demonstrating 6-division write isolation, integer minor-unit Incoterms arithmetic, and SHA-256 hash-chained approval ledgers."

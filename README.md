@@ -1,7 +1,13 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
+  <img alt="Enterprise Manufacturing Cost Estimation & Approval Governance (Clean-Room Reference)" src="assets/header-light.svg" width="880">
+</picture>
+
 # Enterprise Multi-Division Manufacturing Cost & Approval Governance
 
 [![Reference Architecture Verification](https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/workflows/ci.yml)
-[![Interactive Reference Demo](https://img.shields.io/badge/Interactive_Dummy_Lab-oktafianbp.github.io-9A3412)](https://oktafianbp.github.io/#sim-cost-governance)
+[![Interactive Reference Demo](https://img.shields.io/badge/Interactive_Dummy_Lab-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-cost-governance)
 
 **Clean-Room Reference Architecture & Deterministic Pattern Showcase**  
 Author: **Oktafian Bayu Prakosa, S.T.** ([Live Portfolio & Dummy Demo](https://oktafianbp.github.io/#sim-cost-governance) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
@@ -61,3 +67,21 @@ php tests/verify_reference_architecture.php
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  DIV["Six Divisions<br/>Write-Isolated Policies"] --> ENG["Fixed-Point Integer<br/>BOM + Incoterms Engine"]
+  ENG --> STATE["Approval State Lock<br/>(HTTP 409 / 422)"]
+  STATE --> LEDGER["SHA-256 Chained<br/>Tamper-Evident Ledger"]
+```
+
+## Governance, Decisions & Dual-Forge Mirror
+
+* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md)
+* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
+* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
+
