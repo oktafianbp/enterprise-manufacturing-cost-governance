@@ -92,3 +92,29 @@ flowchart LR
 
 * **Notebook:** [`notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb`](notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) (100% `[DUMMY EXAMPLE]` synthetic BoM 50,000-trial FX/Incoterms 2020 VaR P50/P90/P95, Benford's Law screening, and SHA-256 tamper forensics aligned with ISO 37001 & OWASP Top 10).
 * **Exported 300 DPI Vector Plot:** [`docs/colab_04_cost_var_sha256_audit.svg`](docs/colab_04_cost_var_sha256_audit.svg)
+
+<!-- DIATAXIS_V7_START -->
+---
+
+## 1. Tutorial (Quickstart)
+
+1. Copy `.env.example` to `.env`, then execute `php tests/verify_reference_architecture.php`.
+2. Launch [Colab 04](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) to inspect the 50k-trial Monte Carlo FX/Incoterms VaR model.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb)
+
+## 2. How-To Guides
+
+- Enforce 6-division Segregation of Duties (`Technology`, `Marketing`, `Logistics`, `Human Capital`, `Finance`, `Approval`).
+- Detect concurrent edits cleanly via optimistic locking (`HTTP 409 Conflict`).
+
+## 3. Reference
+
+- [C4 Model Architecture Diagram](docs/c4_architecture.svg)
+- PHP 8.3 strict sources (`declare(strict_types=1);` in `src/` & `tests/`)
+- [Security Policy](SECURITY.md) & [Changelog](CHANGELOG.md)
+![C4 Model Architecture](docs/c4_architecture.svg)
+
+## 4. Explanation
+
+Designed strictly as a clean-room `[DUMMY EXAMPLE]` reference architecture demonstrating Big 4 IT audit controls, SHA-256 tamper-evident hash chaining, and ETag bandwidth reduction without exposing confidential corporate figures.
+<!-- DIATAXIS_V7_END -->

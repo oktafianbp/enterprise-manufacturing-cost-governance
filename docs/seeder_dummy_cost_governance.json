@@ -1,0 +1,47 @@
+{
+  "notice": "100% synthetic [DUMMY EXAMPLE] clean-room seeder (up to 2,000-unit scaling test)",
+  "currency_precision": "minor_unit_integer_intdiv",
+  "sample_bom": [
+    {
+      "code": "DUM-BOGIE-01",
+      "currency": "EUR",
+      "base_fx": 17200.0,
+      "qty": 2,
+      "unit_amt": 2850.0
+    },
+    {
+      "code": "DUM-TRACTION-02",
+      "currency": "JPY",
+      "base_fx": 106.5,
+      "qty": 4,
+      "unit_amt": 240000.0
+    },
+    {
+      "code": "DUM-HVAC-03",
+      "currency": "USD",
+      "base_fx": 15850.0,
+      "qty": 2,
+      "unit_amt": 6400.0
+    },
+    {
+      "code": "DUM-STEEL-04",
+      "currency": "IDR",
+      "base_fx": 1.0,
+      "qty": 1200,
+      "unit_amt": 26500.0
+    }
+  ],
+  "incoterm_median_m_idr": {
+    "EXW": 568.64,
+    "FOB": 588.54,
+    "CFR": 616.97,
+    "CIF": 622.66,
+    "DAP": 636.87,
+    "DDP": 725.87
+  },
+  "risk_percentiles_m_idr": {
+    "p50": 622.66,
+    "p90": 649.94,
+    "p95": 658.08
+  }
+}
