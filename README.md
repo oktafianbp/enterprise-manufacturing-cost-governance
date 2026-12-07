@@ -10,7 +10,7 @@
 [![Interactive Reference Demo](https://img.shields.io/badge/Interactive_Dummy_Lab-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-cost-governance)
 
 **Clean-Room Reference Architecture & Deterministic Pattern Showcase**  
-Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study](https://oktafianbp.github.io/projects/enterprise-cost-governance/) · [Zero-Login Lab 04](https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/) · [Dummy Demo](https://oktafianbp.github.io/#sim-cost-governance) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
+Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study](https://oktafianbp.github.io/projects/enterprise-cost-governance/) · [Interactive SHA-256 Lab 04](https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/) · [API / MCP Console](https://oktafianbp.github.io/api-docs/) · [ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
 Stack: PHP 8.3 / Laravel 11 Architecture Patterns, MySQL 8.0 (InnoDB), REST API (OpenAPI 3.1, Server-Sent Events), GitLab CI/CD
 
 > **Intellectual Property & Confidentiality Notice**  
