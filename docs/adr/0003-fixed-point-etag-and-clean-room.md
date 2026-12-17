@@ -10,7 +10,7 @@ Scaling 2,000-unit manufacturing BOMs across Incoterms 2020 stages (`EXW -> FOB 
 ## Decision
 1. Represent monetary quantities in deterministic fixed-precision integer minor units on the server with monotonic Incoterms assertions.
 2. Cache immutable approved snapshots using conditional `HTTP 304 ETag` headers (**-85% payload reduction**).
-3. Enforce strict clean-room repository isolation using synthetic `[DUMMY EXAMPLE]` numbers and zero proprietary class names, customer strings, or internal margins.
+3. Enforce strict clean-room repository isolation using synthetic `[ANONYMIZED SAMPLE]` numbers and zero proprietary class names, customer strings, or internal margins.
 
 ## Alternatives Rejected
 - Float/double JSON summing or publishing scrubbed internal screenshots.

@@ -7,7 +7,7 @@
 # Enterprise Multi-Division Manufacturing Cost & Approval Governance
 
 [![Reference Architecture Verification](https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/workflows/ci.yml)
-[![Interactive Reference Demo](https://img.shields.io/badge/Interactive_Dummy_Lab-oktafianbp.github.io-047857)](https://oktafianbp.github.io/#sim-cost-governance)
+[![Interactive Reference Demo](https://img.shields.io/badge/Interactive_Dummy_Lab-oktafianbp.github.io-047857)](https://oktafianbp.github.io/projects/enterprise-cost-governance/)
 
 **Clean-Room Reference Architecture & Deterministic Pattern Showcase**  
 Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study](https://oktafianbp.github.io/projects/enterprise-cost-governance/) · [Interactive SHA-256 Lab 04](https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/) · [API / MCP Console](https://oktafianbp.github.io/api-docs/) · [ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
@@ -15,6 +15,8 @@ Stack: PHP 8.3 / Laravel 11 Architecture Patterns, MySQL 8.0 (InnoDB), REST API 
 
 > **Intellectual Property & Confidentiality Notice**  
 > This repository presents a **vendor-neutral, clean-room reference implementation** of architectural patterns for multi-department industrial bid estimation and executive sign-off governance. All domain models, formulas, unit costs, and role structures in this repository use **generic, illustrative manufacturing dummy data**. Zero proprietary corporate source code, internal pricing sheets, commercial margins, employee records, or internal policy documents are included.
+
+> **NDA & Authenticity Note:** Public repository uses anonymized sample parameters for NDA compliance; architecture and test logic reflect real internship implementation.
 
 ---
 
@@ -30,11 +32,11 @@ Large-scale heavy manufacturing tenders require coordinated cost inputs from six
 
 ![Approval State Machine & SHA-256 Hash Chain (Dummy Example)](docs/diagrams/sha256_audit_lock_dummy.svg)
 
-* **Interactive Browser Playground (`[DUMMY EXAMPLE]`):** [Test Role Write-Isolation, Fixed-Point Incoterms & Live SHA-256 Tamper Detection](https://oktafianbp.github.io/#sim-cost-governance)
+* **Interactive Browser Playground (`[ANONYMIZED SAMPLE]`):** [Test Role Write-Isolation, Fixed-Point Incoterms & Live SHA-256 Tamper Detection](https://oktafianbp.github.io/projects/enterprise-cost-governance/)
 
 | Engineering Concern | Failure Mode Prevented | Architectural Solution Implemented |
 | :--- | :--- | :--- |
-| **Zero-Trust Divisional IAM** | Unauthorized edits or stale permissions after staff rotation | Invite-only onboarding, atomic single-use codes, ISO 37001 Segregation of Duties (22 personas), instant active-token revocation |
+| **Zero-Trust Divisional IAM** | Unauthorized edits or stale permissions after staff rotation | Invite-only onboarding, atomic single-use codes, RBAC governance Segregation of Duties, instant active-token revocation |
 | **Session & API Defense (OWASP Top 10)** | Token replay, BOLA/IDOR, SSRF, CSV formula injection, Zip/XXE uploads | Database-backed refresh token rotation (`HttpOnly` + replay family revocation), DNS-pinning SSRF guard, magic-byte inspection, CSV sanitization |
 | **Concurrency & State Locking** | Parallel overwrites or upstream mutations mid-review | Optimistic Concurrency Control (`HTTP 409`), idempotency keys + 300 s anti-replay nonces, and `HTTP 422` upstream lock during review |
 | **Deterministic Cost Arithmetic** | Floating-point drift across multi-unit scaling | Server-side integer minor-unit arithmetic scaling across monotonic `EXW`, `FOB`, `CFR`, `CIF`, and `DDP` Incoterms 2020 ladders |
@@ -57,7 +59,7 @@ In production deployment (Laravel 11, PHP 8.3, MySQL 8.0 InnoDB, Nginx TLS 1.3, 
 * [`src/CostConsolidationEngine.php`](src/CostConsolidationEngine.php): Fixed-point multi-unit BOM consolidation & Incoterms 2020 cost ladder (`EXW` to `DDP`).
 * [`src/DivisionAccessPolicy.php`](src/DivisionAccessPolicy.php): Segregation-of-Duties write isolation across departments & `UNDER_REVIEW` / `APPROVED` state lock.
 * [`src/TamperEvidentAuditChain.php`](src/TamperEvidentAuditChain.php): Append-only SHA-256 hash-chained audit ledger with cryptographic tamper detection.
-* [`docs/openapi_reference_dummy.yaml`](docs/openapi_reference_dummy.yaml) & [`docs/OWASP_SECURITY_CONTROLS.md`](docs/OWASP_SECURITY_CONTROLS.md): Clean-room dummy API schema & security reference.
+* [`docs/openapi_reference_dummy.yaml`](docs/openapi_reference_dummy.yaml) & [`docs/OWASP_SECURITY_CONTROLS.md`](docs/OWASP_SECURITY_CONTROLS.md): Anonymized sample API schema & security reference.
 * [`tests/verify_reference_architecture.php`](tests/verify_reference_architecture.php): Deterministic assertion suite executed automatically via GitHub Actions.
 
 ```bash
@@ -90,7 +92,7 @@ flowchart LR
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb)
 
-* **Notebook:** [`notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb`](notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) (100% `[DUMMY EXAMPLE]` synthetic BoM 50,000-trial FX/Incoterms 2020 VaR P50/P90/P95, Benford's Law screening, and SHA-256 tamper forensics aligned with ISO 37001 & OWASP Top 10).
+* **Notebook:** [`notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb`](notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) (100% `[ANONYMIZED SAMPLE]` synthetic BoM 50,000-trial FX/Incoterms 2020 VaR P50/P90/P95, Benford's Law screening, and SHA-256 tamper forensics aligned with RBAC governance & OWASP Top 10).
 * **Exported 300 DPI Vector Plot:** [`docs/colab_04_cost_var_sha256_audit.svg`](docs/colab_04_cost_var_sha256_audit.svg)
 
 <!-- DIATAXIS_V7_START -->
@@ -104,7 +106,7 @@ flowchart LR
 
 ## 2. How-To Guides
 
-- Enforce 6-division Segregation of Duties (`Technology`, `Marketing`, `Logistics`, `Human Capital`, `Finance`, `Approval`).
+- Enforce multi-division Segregation of Duties (`Technology`, `Marketing`, `Logistics`, `Human Capital`, `Finance`, `Approval`).
 - Detect concurrent edits cleanly via optimistic locking (`HTTP 409 Conflict`).
 
 ## 3. Reference
@@ -116,5 +118,5 @@ flowchart LR
 
 ## 4. Explanation
 
-Designed strictly as a clean-room `[DUMMY EXAMPLE]` reference architecture demonstrating Big 4 IT audit controls, SHA-256 tamper-evident hash chaining, and ETag bandwidth reduction without exposing confidential corporate figures.
+Designed strictly as a clean-room `[ANONYMIZED SAMPLE]` reference architecture demonstrating Big 4 IT audit controls, SHA-256 tamper-evident hash chaining, and ETag bandwidth reduction without exposing confidential corporate figures.
 <!-- DIATAXIS_V7_END -->
