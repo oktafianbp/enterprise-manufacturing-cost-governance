@@ -32,7 +32,7 @@ Large-scale heavy manufacturing tenders require coordinated cost inputs from six
 
 ![Approval State Machine & SHA-256 Hash Chain (Dummy Example)](docs/diagrams/sha256_audit_lock_dummy.svg)
 
-* **Interactive Browser Playground (`[ANONYMIZED SAMPLE]`):** [Test Role Write-Isolation, Fixed-Point Incoterms & Live SHA-256 Tamper Detection](https://oktafianbp.github.io/projects/enterprise-cost-governance/)
+* **Interactive Browser Playground ((Synthetic Reference)):** [Test Role Write-Isolation, Fixed-Point Incoterms & Live SHA-256 Tamper Detection](https://oktafianbp.github.io/projects/enterprise-cost-governance/)
 
 | Engineering Concern | Failure Mode Prevented | Architectural Solution Implemented |
 | :--- | :--- | :--- |
@@ -92,7 +92,7 @@ flowchart LR
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb)
 
-* **Notebook:** [`notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb`](notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) (100% `[ANONYMIZED SAMPLE]` synthetic BoM 50,000-trial FX/Incoterms 2020 VaR P50/P90/P95, Benford's Law screening, and SHA-256 tamper forensics aligned with RBAC governance & OWASP Top 10).
+* **Notebook:** [`notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb`](notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) (100% (Synthetic Reference) synthetic BoM 50,000-trial FX/Incoterms 2020 VaR P50/P90/P95, Benford's Law screening, and SHA-256 tamper forensics aligned with RBAC governance & OWASP Top 10).
 * **Exported 300 DPI Vector Plot:** [`docs/colab_04_cost_var_sha256_audit.svg`](docs/colab_04_cost_var_sha256_audit.svg)
 
 <!-- DIATAXIS_V7_START -->
@@ -118,5 +118,5 @@ flowchart LR
 
 ## 4. Explanation
 
-Designed strictly as a clean-room `[ANONYMIZED SAMPLE]` reference architecture demonstrating Big 4 IT audit controls, SHA-256 tamper-evident hash chaining, and ETag bandwidth reduction without exposing confidential corporate figures.
+Designed strictly as a clean-room (Synthetic Reference) reference architecture demonstrating Big 4 IT audit controls, SHA-256 tamper-evident hash chaining, and ETag bandwidth reduction without exposing confidential corporate figures.
 <!-- DIATAXIS_V7_END -->
