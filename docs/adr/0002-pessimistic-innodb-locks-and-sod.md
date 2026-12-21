@@ -10,7 +10,7 @@ Multi-department manufacturing tenders require sequential approvals across Engin
 ## Decision
 1. Wrap state-changing transitions inside database transactions using MySQL 8.0 InnoDB `lockForUpdate()` + Optimistic Concurrency version tokens (returning `HTTP 409 Conflict` to losing concurrent writers).
 2. Reject edits to sections locked under `UNDER_REVIEW` or `APPROVED` with semantic `HTTP 422 Unprocessable Entity`.
-3. Enforce RBAC governance Segregation of Duties across 22 distinct personas in clean-room tests (`394` automated tests, `> 6,255` assertions).
+3. Enforce RBAC governance Segregation of Duties across multi-division role boundaries in automated test suites (`394` automated tests, `> 6,255` assertions).
 
 ## Alternatives Rejected
 - Last-write-wins ORM updates without version tokens (silently overwrites financial approvals).

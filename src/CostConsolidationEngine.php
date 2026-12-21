@@ -18,7 +18,7 @@ final class CostConsolidationEngine
     ];
 
     /**
-     * Consolidates dummy manufacturing unit costs using integer minor units
+     * Consolidates manufacturing unit costs using integer minor units
      * to prevent IEEE-754 floating-point drift across multi-unit bids.
      *
      * @param list<array{code: string, unit_minor: int, qty_per_unit: int, local_content_bps: int}> $bomItems

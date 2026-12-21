@@ -41,13 +41,13 @@ function assertThrowsCode(callable $fn, int $expectedCode, string $message): voi
 
 // 1. Deterministic fixed-point consolidation and monotonic Incoterms 2020 ladder
 $engine = new CostConsolidationEngine();
-$dummyBom = [
+$sampleBom = [
     ['code' => 'MAT-FRAME-01', 'unit_minor' => 250000, 'qty_per_unit' => 4, 'local_content_bps' => 6500],
     ['code' => 'MAT-CTRL-02', 'unit_minor' => 500000, 'qty_per_unit' => 2, 'local_content_bps' => 3500],
 ];
 
 $quote = $engine->consolidate(
-    bomItems: $dummyBom,
+    bomItems: $sampleBom,
     fleetUnits: 12,
     laborMinorPerUnit: 400000,
     supportMinorTotal: 1200000,
@@ -98,15 +98,15 @@ assertSameValue("'=SUM(A1:A9)", DivisionAccessPolicy::sanitizeSpreadsheetCell('=
 
 // 3. SHA-256 tamper-evident audit hash chain
 $audit = new TamperEvidentAuditChain();
-$e1 = $audit->append('eng.lead', 'BOM_LOCKED', 'req-001', ['project' => 'DUMMY-101', 'units' => 12]);
-$e2 = $audit->append('comm.lead', 'QUOTE_SUBMITTED', 'req-002', ['project' => 'DUMMY-101', 'fob_minor' => $quote['fob_quote_minor']]);
-$e3 = $audit->append('exec.committee', 'TIER_APPROVED', 'req-003', ['project' => 'DUMMY-101', 'stage' => 2]);
+$e1 = $audit->append('eng.lead', 'BOM_LOCKED', 'req-001', ['project' => 'SAMPLE-101', 'units' => 12]);
+$e2 = $audit->append('comm.lead', 'QUOTE_SUBMITTED', 'req-002', ['project' => 'SAMPLE-101', 'fob_minor' => $quote['fob_quote_minor']]);
+$e3 = $audit->append('exec.committee', 'TIER_APPROVED', 'req-003', ['project' => 'SAMPLE-101', 'stage' => 2]);
 
 assertSameValue($e1['chain_hash'], $e2['prev_hash'], 'Event 2 links to Event 1 hash');
 assertSameValue($e2['chain_hash'], $e3['prev_hash'], 'Event 3 links to Event 2 hash');
 assertSameValue(true, $audit->verifyIntegrity(), 'Intact SHA-256 audit chain passes verification');
 
-$audit->unsafeMutatePayloadForTest(1, '{"fob_minor":100,"project":"DUMMY-101"}');
+$audit->unsafeMutatePayloadForTest(1, '{"fob_minor":100,"project":"SAMPLE-101"}');
 assertSameValue(false, $audit->verifyIntegrity(), 'Silent payload mutation breaks SHA-256 chain');
 
 echo "PASS: All reference governance checks succeeded ({$assertions} assertions).\n";

@@ -1,6 +1,6 @@
 # Security & Concurrency Control Reference
 
-This reference guide documents general OWASP Top 10 and RBAC governance Segregation-of-Duties engineering patterns demonstrated in `src/`:
+This guide documents OWASP Top 10:2025 and multi-division RBAC Segregation-of-Duties engineering controls demonstrated in `src/`:
 
 1. **Segregation of Duties (`DivisionAccessPolicy.php`):** Enforces explicit write ownership per functional department (`engineering`, `logistics`, `human_capital`, `finance`, `commercial`, `executive`) and blocks edits (`HTTP 422`) when a record is `UNDER_REVIEW` or `APPROVED`.
 2. **Deterministic Integer Minor-Unit Arithmetic (`CostConsolidationEngine.php`):** Eliminates binary floating-point rounding drift across large multi-unit industrial bids and guarantees monotonic `EXW <= FOB <= CFR <= CIF <= DDP` ladders.
