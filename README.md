@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
-  <img alt="Enterprise Cost Governance & Pricing Automation" src="assets/header-light.svg" width="880">
+  <img alt="Enterprise Cost Governance and Pricing Automation" src="assets/header-light.svg" width="880">
 </picture>
 
 # Enterprise Cost Governance & Pricing Automation
@@ -9,113 +9,105 @@
 [![Architecture Verification CI](https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/workflows/ci.yml/badge.svg)](https://github.com/oktafianbp/enterprise-manufacturing-cost-governance/actions/workflows/ci.yml)
 [![Interactive Case Study](https://img.shields.io/badge/Interactive_Case_Study-oktafianbp.github.io-0B5D4E)](https://oktafianbp.github.io/projects/enterprise-cost-governance/)
 
-**Real Industrial Implementation (Enterprise Cost Governance & Pricing Automation - anonymized sample parameters for NDA compliance)**  
-Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study](https://oktafianbp.github.io/projects/enterprise-cost-governance/) · [Interactive SHA-256 Lab 04](https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/) · [API / MCP Console](https://oktafianbp.github.io/api-docs/) · [ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))  
-Stack: PHP 8.3 / Laravel 11, MySQL 8.0 (InnoDB), REST API (OpenAPI 3.1, Server-Sent Events), OWASP Top 10:2025, GitLab CI/CD
+**Industrial Enterprise Cost Governance & Pricing Automation Reference (Anonymized Sample Parameters for NDA Compliance)**
+Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study (/projects/enterprise-cost-governance/)](https://oktafianbp.github.io/projects/enterprise-cost-governance/) · [Lab 04 SHA-256 & VaR](https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/) · [API / MCP Console](https://oktafianbp.github.io/api-docs/) · [Retrospective ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))
+Stack: PHP 8.3 / Laravel 11, MySQL 8.0 (InnoDB), REST API (OpenAPI 3.1, SSE), OWASP Top 10:2025, GitLab CI/CD
 
-> **NDA & Confidentiality Scope**  
-> Architecture, concurrency controls, and deterministic verification logic reflect a real industrial enterprise cost governance and pricing automation implementation. Public code artifacts, schemas, and test payloads in this repository use **anonymized sample parameters for NDA compliance** with zero proprietary corporate source code, commercial margins, internal pricing sheets, or employee records.
-
----
-
-## 1. Engineering Problem Statement
-
-Large-scale heavy manufacturing tenders require coordinated cost inputs from six distinct departments: **Engineering**, **Procurement/Logistics**, **Human Capital**, **Finance**, **Commercial/Marketing**, and **Executive Approval**. Running multi-unit industrial bids across detached spreadsheets creates four systemic failures: cross-department overwrites, floating-point currency rounding drift, concurrent edit race conditions mid-review, and unverifiable audit trails.
-
-![Conceptual 6-Module Write Isolation Pipeline (Anonymized Sample)](docs/diagrams/conceptual_cost_flow_anonymized.svg)
+> **NDA & Confidentiality Notice**
+> The architecture, concurrency controls, and deterministic verification patterns mirror a real industrial enterprise cost governance and pricing automation system built during industrial internship work at PT Industri Kereta Api (Persero). All public PHP modules, schemas, and test fixtures in this repository use **anonymized sample parameters for NDA compliance**, with zero proprietary corporate source code, commercial margins, internal pricing sheets, or employee records.
 
 ---
 
-## 2. State Locking & SHA-256 Hash-Chained Audit Trail
+## 1. Executive Overview
 
-![Approval State Machine & SHA-256 Hash Chain (Anonymized Sample)](docs/diagrams/sha256_audit_lock_anonymized.svg)
+Multi-unit heavy manufacturing bids require synchronized cost inputs from six departments (**Engineering**, **Procurement/Logistics**, **Human Capital**, **Finance**, **Commercial/Marketing**, and **Executive Approval**). Spreadsheet-based tender workflows fail under cross-department overwrites, floating-point rounding drift, mid-review race conditions, and weak auditability.
 
-* **Interactive Browser Case Study:** [Test Role Write-Isolation, Fixed-Point Incoterms & Live SHA-256 Tamper Detection](https://oktafianbp.github.io/projects/enterprise-cost-governance/)
-
-| Engineering Concern | Failure Mode Prevented | Architectural Solution Implemented |
-| :--- | :--- | :--- |
-| **Zero-Trust Divisional IAM** | Unauthorized edits or stale permissions after staff rotation | Invite-only onboarding, atomic single-use codes, multi-division RBAC Segregation of Duties, instant active-token revocation |
-| **Session & API Defense (OWASP Top 10:2025)** | Token replay, BOLA/IDOR, SSRF, CSV formula injection, Zip/XXE uploads | Database-backed refresh token rotation (`HttpOnly` + replay family revocation), DNS-pinning SSRF guard, magic-byte inspection, CSV sanitization |
-| **Concurrency & State Locking** | Parallel overwrites or upstream mutations mid-review | Optimistic Concurrency Control (`HTTP 409`), idempotency keys + `300 s` anti-replay nonces, and `HTTP 422` upstream lock during review |
-| **Deterministic Cost Arithmetic** | Floating-point drift across multi-unit scaling | Server-side integer minor-unit arithmetic scaling across monotonic `EXW`, `FOB`, `CFR`, `CIF`, and `DDP` Incoterms 2020 ladders |
-| **Tamper-Evident Audit Ledger** | Silent database tampering on historical approvals | Cryptographic SHA-256 hash chain (`chain_hash = SHA256(prev_hash + canonical_payload)`) paired with QR-verifiable seals |
-| **Network & Export Scalability** | Intranet spikes on large dossiers | Conditional `HTTP 304 ETag` caching (**85% payload reduction**), `O(1)` memory CSV streaming, async `.xlsx` / `.zip` workers |
+This reference repository demonstrates the core PHP 8.3 strict-typed governance primitives: integer minor-unit Incoterms 2020 arithmetic (`EXW -> DDP`), multi-division RBAC Segregation of Duties with state locking (`HTTP 409 / 422`), and an append-only SHA-256 chained audit ledger.
 
 ---
 
-## 3. Production Verification Scale
+## 2. Evidence-Tier Verification Matrix
 
-In production deployment (Laravel 11, PHP 8.3, MySQL 8.0 InnoDB, Nginx TLS 1.3, Ansible & native GitLab CI/CD), this pricing automation system passed:
-* **394 Automated Unit & Feature Tests** (**`> 6,255` assertions, 100% pass rate**) across 14 domain test suites
-* **29 Headless Chromium Smoke Checks** and **9 Multi-Role End-to-End Journeys**
-* Evaluated initial prototypes in **Python (FastAPI, SQLAlchemy, PostgreSQL, Docker Compose)** and **TypeScript/Node.js (Express, Prisma ORM)** before standardizing the on-premise production release on **Laravel 11 & MySQL 8.0**.
-
----
-
-## 4. Public Architecture Implementation (`src/` & `docs/`)
-
-* [`src/CostConsolidationEngine.php`](src/CostConsolidationEngine.php): Fixed-point multi-unit BOM consolidation & Incoterms 2020 cost ladder (`EXW` to `DDP`).
-* [`src/DivisionAccessPolicy.php`](src/DivisionAccessPolicy.php): Segregation-of-Duties write isolation across departments & `UNDER_REVIEW` / `APPROVED` state lock.
-* [`src/TamperEvidentAuditChain.php`](src/TamperEvidentAuditChain.php): Append-only SHA-256 hash-chained audit ledger with cryptographic tamper detection.
-* [`docs/openapi_reference_anonymized.yaml`](docs/openapi_reference_anonymized.yaml) & [`docs/OWASP_SECURITY_CONTROLS.md`](docs/OWASP_SECURITY_CONTROLS.md): Anonymized sample API schema & security reference.
-* [`tests/verify_reference_architecture.php`](tests/verify_reference_architecture.php): Deterministic assertion suite executed automatically via GitHub Actions.
-
-```bash
-php tests/verify_reference_architecture.php
-```
-
-## License
-
-Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.
+| Engineering Metric / Control | Evidence Tier | Verified Value & Scope |
+| :--- | :---: | :--- |
+| **Production Private Test Suite** | **Bench / Private CI** | **`394` automated unit & feature tests (`> 6,255` assertions, 100% pass)** across 14 domain suites + **`29` headless Chromium smoke checks** and `9` multi-role E2E journeys |
+| **Intranet Bandwidth Optimization** | **Bench** | Conditional `HTTP 304 ETag` caching yielding **`-85%` payload reduction** on approved bid reads |
+| **Public Reference Module Verification** | **Automated CI** | `php -l` and `php tests/verify_reference_architecture.php` validate fixed-point arithmetic, SoD isolation, and SHA-256 tamper detection on every commit |
+| **FX / Incoterms VaR Monte Carlo (Lab 04)** | **Simulation** | `100,000`-trial synthetic Monte Carlo P50/P90/P95 and Benford screening using anonymized sample BOM parameters |
 
 ---
 
-## Architecture Overview
+## 3. Arc42 / C4 Architecture & Security Controls
 
 ```mermaid
 flowchart LR
-  DIV["Six Divisions<br/>Write-Isolated Policies"] --> ENG["Fixed-Point Integer<br/>BOM + Incoterms Engine"]
+  DIV["Six Divisions<br/>Write-Isolated SoD Policies"] --> ENG["Fixed-Point Integer<br/>BOM + Incoterms Engine"]
   ENG --> STATE["Approval State Lock<br/>(HTTP 409 / 422)"]
   STATE --> LEDGER["SHA-256 Chained<br/>Tamper-Evident Ledger"]
 ```
 
-## Governance, Decisions & Dual-Forge Mirror
+![C4 Model Architecture](docs/c4_architecture.svg)
 
-* **Architecture Decision Record:** [ADR 0001](docs/adr/0001-architecture.md) · [ADR 0002](docs/adr/0002-pessimistic-innodb-locks-and-sod.md) · [ADR 0003](docs/adr/0003-fixed-point-etag-and-clean-room.md)
-* **Security & Changelog:** [SECURITY.md](SECURITY.md) | [CHANGELOG.md](CHANGELOG.md)
-* **GitLab Dual-Forge Profile:** [gitlab.com/oktafianbp](https://gitlab.com/oktafianbp) (automated push sync via `.github/workflows/mirror-gitlab.yml`)
+![Conceptual 6-Module Write Isolation Pipeline (Anonymized Sample)](docs/diagrams/conceptual_cost_flow_anonymized.svg)
 
-## Interactive Google Colab Computational Lab
+![Approval State Machine and SHA-256 Hash Chain (Anonymized Sample)](docs/diagrams/sha256_audit_lock_anonymized.svg)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb)
+| Engineering Concern | Failure Mode Prevented | Implemented Control |
+| :--- | :--- | :--- |
+| **Zero-Trust Divisional IAM** | Cross-department overwrites or stale permissions | Invite-only onboarding, multi-division RBAC Segregation of Duties (`DivisionAccessPolicy.php`), instant active-token revocation |
+| **OWASP Top 10:2025 API Defense** | Token replay, BOLA/IDOR, SSRF, CSV formula injection, Zip/XXE | Refresh token rotation (`HttpOnly`), DNS-pinning SSRF guard, magic-byte inspection, CSV formula sanitization |
+| **Concurrency & State Locking** | Parallel overwrites or upstream mutations mid-review | InnoDB `lockForUpdate()` + Optimistic Concurrency (`HTTP 409`), idempotency keys + `300 s` nonces, `HTTP 422` lock during review |
+| **Deterministic Cost Arithmetic** | Floating-point currency drift across multi-unit scaling | Server-side integer minor-unit arithmetic (`CostConsolidationEngine.php`) guaranteeing monotonic `EXW <= FOB <= CFR <= CIF <= DDP` |
+| **Tamper-Evident Audit Ledger** | Silent row alteration on historical approvals | `SHA-256(prev_hash + canonical_json)` chain (`TamperEvidentAuditChain.php`); see Section 5 for DBA threat-model boundary |
 
-* **Notebook:** [`notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb`](notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) (anonymized sample BOM parameters for NDA compliance: **100,000-trial** FX/Incoterms 2020 VaR P50/P90/P95, Benford's Law screening, and SHA-256 tamper forensics aligned with multi-division RBAC governance & OWASP Top 10:2025).
-* **Exported 300 DPI Vector Plot:** [`docs/colab_04_cost_var_sha256_audit.svg`](docs/colab_04_cost_var_sha256_audit.svg)
-
-<!-- DIATAXIS_V7_START -->
 ---
 
-## 5. Documentation Map (Diataxis)
+## 4. Retrospective Architecture Decision Records (MADR v4.0)
+
+* [ADR-0001 (Retrospective)](docs/adr/0001-architecture.md): Integer minor-unit arithmetic and SHA-256 audit chain with explicit unkeyed-hash DBA caveat.
+* [ADR-0002 (Retrospective)](docs/adr/0002-pessimistic-innodb-locks-and-sod.md): Pessimistic InnoDB row locks (`HTTP 409`) and division write locks (`HTTP 422`).
+* [ADR-0003 (Retrospective)](docs/adr/): Fixed-precision minor-unit math, `HTTP 304 ETag` caching, and NDA parameter anonymization.
+
+---
+
+## 5. Known Limitations & Rev B Security Roadmap
+
+1. **Unkeyed SHA-256 Privileged-DBA Limitation:** Because `TamperEvidentAuditChain.php` computes an unkeyed `SHA-256` chain inside the primary database, it reliably catches casual row edits or application-layer tampering, **but a privileged DBA with direct write access could alter a historical record and recompute every downstream hash**.
+2. **Rev B Cryptographic Hardening Mitigations:**
+   * Sign every audit link using **HMAC-SHA256** backed by an external **KMS / HSM** key inaccessible to database administrators.
+   * Replicate append-only audit logs continuously to immutable **WORM** storage outside the primary MySQL host.
+   * Publish periodic **external Merkle root anchors** so any historical chain rewrite is cryptographically provable.
+
+---
+
+## 6. Documentation Map (Diataxis) & Local Verification
 
 ### Tutorial (Quickstart)
 
-1. Copy `.env.example` to `.env`, then execute `php tests/verify_reference_architecture.php`.
-2. Launch [Colab 04](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) to inspect the 100,000-trial Monte Carlo FX/Incoterms VaR model.
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb)
+1. Copy `.env.example` to `.env` (anonymized sample parameters only) and run the deterministic PHP 8.3 assertion suite:
+   ```bash
+   php -l src/CostConsolidationEngine.php
+   php -l src/DivisionAccessPolicy.php
+   php -l src/TamperEvidentAuditChain.php
+   php tests/verify_reference_architecture.php
+   ```
+2. Launch [Colab Lab 04](https://colab.research.google.com/github/oktafianbp/enterprise-manufacturing-cost-governance/blob/main/notebooks/04_big4_cost_risk_montecarlo_and_sha256_audit.ipynb) to explore the `100,000`-trial FX/Incoterms VaR **Simulation**.
 
 ### How-To Guides
 
-- Enforce multi-division Segregation of Duties (`Technology`, `Marketing`, `Logistics`, `Human Capital`, `Finance`, `Approval`).
-- Detect concurrent edits cleanly via optimistic locking (`HTTP 409 Conflict`).
+* Inspect [`src/DivisionAccessPolicy.php`](src/DivisionAccessPolicy.php) to trace six-division Segregation of Duties and `UNDER_REVIEW`/`APPROVED` write guards.
+* Inspect [`docs/OWASP_SECURITY_CONTROLS.md`](docs/OWASP_SECURITY_CONTROLS.md) for the OWASP Top 10:2025 control map and Rev B cryptographic anchoring design.
 
 ### Reference
 
-- [C4 Model Architecture Diagram](docs/c4_architecture.svg)
-- PHP 8.3 strict sources (`declare(strict_types=1);` in `src/` & `tests/`)
-- [Security Policy](SECURITY.md) & [Changelog](CHANGELOG.md)
-![C4 Model Architecture](docs/c4_architecture.svg)
+* [`src/CostConsolidationEngine.php`](src/CostConsolidationEngine.php) · [`src/DivisionAccessPolicy.php`](src/DivisionAccessPolicy.php) · [`src/TamperEvidentAuditChain.php`](src/TamperEvidentAuditChain.php)
+* [`docs/openapi_reference_anonymized.yaml`](docs/openapi_reference_anonymized.yaml) · [`docs/seeder_anonymized_cost_governance.json`](docs/seeder_anonymized_cost_governance.json) · [`docs/colab_04_cost_var_sha256_audit.svg`](docs/colab_04_cost_var_sha256_audit.svg)
+* [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [GitLab Mirror](https://gitlab.com/oktafianbp)
 
 ### Explanation
 
-Public repository mirrors the production enterprise cost governance and pricing automation controls (Big 4 IT audit controls, SHA-256 tamper-evident hash chaining, and ETag bandwidth reduction) using anonymized sample parameters for NDA compliance.
-<!-- DIATAXIS_V7_END -->
+Using integer minor-unit arithmetic, explicit state locks, and strict NDA anonymization allows reviewers to verify enterprise backend concurrency and security controls directly without exposing employer IP.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oktafian Bayu Prakosa, S.T.
