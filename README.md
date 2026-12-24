@@ -54,7 +54,7 @@ flowchart LR
 
 | Engineering Concern | Failure Mode Prevented | Implemented Control |
 | :--- | :--- | :--- |
-| **Zero-Trust Divisional IAM** | Cross-department overwrites or stale permissions | Invite-only onboarding, multi-division RBAC Segregation of Duties (`DivisionAccessPolicy.php`), instant active-token revocation |
+| **Multi-Division RBAC Access Control** | Cross-department overwrites or stale permissions | Invite-only onboarding, multi-division RBAC Segregation of Duties (`DivisionAccessPolicy.php`), instant active-token revocation |
 | **OWASP Top 10:2025 API Defense** | Token replay, BOLA/IDOR, SSRF, CSV formula injection, Zip/XXE | Refresh token rotation (`HttpOnly`), DNS-pinning SSRF guard, magic-byte inspection, CSV formula sanitization |
 | **Concurrency & State Locking** | Parallel overwrites or upstream mutations mid-review | InnoDB `lockForUpdate()` + Optimistic Concurrency (`HTTP 409`), idempotency keys + `300 s` nonces, `HTTP 422` lock during review |
 | **Deterministic Cost Arithmetic** | Floating-point currency drift across multi-unit scaling | Server-side integer minor-unit arithmetic (`CostConsolidationEngine.php`) guaranteeing monotonic `EXW <= FOB <= CFR <= CIF <= DDP` |
