@@ -11,7 +11,7 @@
 
 **Industrial Enterprise Cost Governance & Pricing Automation Reference (Anonymized Sample Parameters for NDA Compliance)**
 Author: **Oktafian Bayu Prakosa, S.T.** ([Case Study (/projects/enterprise-cost-governance/)](https://oktafianbp.github.io/projects/enterprise-cost-governance/) · [Lab 04 SHA-256 & VaR](https://oktafianbp.github.io/labs/04-cost-governance-var-sha256/) · [API / MCP Console](https://oktafianbp.github.io/api-docs/) · [Retrospective ADRs](docs/adr/) · [LinkedIn](https://linkedin.com/in/oktafianbp))
-Stack: PHP 8.3 / Laravel 11, MySQL 8.0 (InnoDB), REST API (OpenAPI 3.1, SSE), OWASP Top 10:2025, GitLab CI/CD
+Stack: PHP 8.3 / Laravel 11, MySQL 8.0 (InnoDB), REST API (OpenAPI 3.1, SSE), OWASP Top 10, GitLab CI/CD
 
 > **NDA & Confidentiality Notice**
 > The architecture, concurrency controls, and deterministic verification patterns mirror a real industrial enterprise cost governance and pricing automation system built during industrial internship work at PT Industri Kereta Api (Persero). All public PHP modules, schemas, and test fixtures in this repository use **anonymized sample parameters for NDA compliance**, with zero proprietary corporate source code, commercial margins, internal pricing sheets, or employee records.
@@ -55,7 +55,7 @@ flowchart LR
 | Engineering Concern | Failure Mode Prevented | Implemented Control |
 | :--- | :--- | :--- |
 | **Multi-Division RBAC Access Control** | Cross-department overwrites or stale permissions | Invite-only onboarding, multi-division RBAC Segregation of Duties (`DivisionAccessPolicy.php`), instant active-token revocation |
-| **OWASP Top 10:2025 API Defense** | Token replay, BOLA/IDOR, SSRF, CSV formula injection, Zip/XXE | Refresh token rotation (`HttpOnly`), DNS-pinning SSRF guard, magic-byte inspection, CSV formula sanitization |
+| **OWASP Top 10 API Defense** | Token replay, BOLA/IDOR, SSRF, CSV formula injection, Zip/XXE | Refresh token rotation (`HttpOnly`), DNS-pinning SSRF guard, magic-byte inspection, CSV formula sanitization |
 | **Concurrency & State Locking** | Parallel overwrites or upstream mutations mid-review | InnoDB `lockForUpdate()` + Optimistic Concurrency (`HTTP 409`), idempotency keys + `300 s` nonces, `HTTP 422` lock during review |
 | **Deterministic Cost Arithmetic** | Floating-point currency drift across multi-unit scaling | Server-side integer minor-unit arithmetic (`CostConsolidationEngine.php`) guaranteeing monotonic `EXW <= FOB <= CFR <= CIF <= DDP` |
 | **Tamper-Evident Audit Ledger** | Silent row alteration on historical approvals | `SHA-256(prev_hash + canonical_json)` chain (`TamperEvidentAuditChain.php`); see Section 5 for DBA threat-model boundary |
@@ -96,7 +96,7 @@ flowchart LR
 ### How-To Guides
 
 * Inspect [`src/DivisionAccessPolicy.php`](src/DivisionAccessPolicy.php) to trace six-division Segregation of Duties and `UNDER_REVIEW`/`APPROVED` write guards.
-* Inspect [`docs/OWASP_SECURITY_CONTROLS.md`](docs/OWASP_SECURITY_CONTROLS.md) for the OWASP Top 10:2025 control map and Rev B cryptographic anchoring design.
+* Inspect [`docs/OWASP_SECURITY_CONTROLS.md`](docs/OWASP_SECURITY_CONTROLS.md) for the OWASP Top 10 control map and Rev B cryptographic anchoring design.
 
 ### Reference
 

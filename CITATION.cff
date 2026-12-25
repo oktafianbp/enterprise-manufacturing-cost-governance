@@ -10,4 +10,4 @@ repository-code: "https://github.com/oktafianbp/enterprise-manufacturing-cost-go
 url: "https://oktafianbp.github.io/projects/enterprise-cost-governance/"
 date-released: "2026-12-21"
 license: "MIT"
-abstract: "Enterprise manufacturing cost governance and pricing automation implementation (PHP 8.3 / Laravel 11 / OWASP Top 10:2025) demonstrating 6-division write isolation, integer minor-unit Incoterms arithmetic, and SHA-256 hash-chained approval ledgers with anonymized sample parameters for NDA compliance."
+abstract: "Enterprise manufacturing cost governance and pricing automation implementation (PHP 8.3 / Laravel 11 / OWASP Top 10) demonstrating 6-division write isolation, integer minor-unit Incoterms arithmetic, and SHA-256 hash-chained approval ledgers with anonymized sample parameters for NDA compliance."
